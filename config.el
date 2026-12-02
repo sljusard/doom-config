@@ -92,6 +92,7 @@
 (setq org-property-format "%s %s")
 
 ;; org-log
+(setq org-log-done 'time)
 (setq org-log-into-drawer t)
 (setq org-habit-show-habits-only-for-today nil)
 
