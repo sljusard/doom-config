@@ -95,6 +95,8 @@
 (setq org-log-done 'time)
 (setq org-log-into-drawer t)
 (setq org-habit-show-habits-only-for-today nil)
+(setq org-agenda-start-with-log-mode t)
+(setq org-agenda-log-mode-items '(clock))
 
 ;; tags
 (setq org-tag-alist
