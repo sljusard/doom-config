@@ -100,6 +100,16 @@
 (setq org-agenda-start-with-log-mode t)
 (setq org-agenda-log-mode-items '(clock))
 
+;; close task "as of yesterday": repeaters (.+1d, ++1d) reschedule to today
+(map! :after org
+      :map org-mode-map
+      :localleader
+      "y" #'org-todo-yesterday)
+(map! :after org-agenda
+      :map org-agenda-mode-map
+      :localleader
+      "y" #'org-agenda-todo-yesterday)
+
 ;; tags
 (setq org-tag-alist
       '(("draft" . ?w)
