@@ -9,6 +9,7 @@
 (load! "modules/org-timestamps.el")
 (load! "modules/org-autosave.el")
 (load! "modules/org-scripts.el")
+(load! "modules/org-update-filename-slug.el")
 
 ;; Some functionality uses this to identify you, e.g. GPG configuration, email
 ;; clients, file templates and snippets. It is optional.
