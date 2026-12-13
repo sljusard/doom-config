@@ -26,7 +26,13 @@
 )
 
 (setq org-capture-templates
-    '(("g" "Videogame" entry
+    '(("e" "Entry w/ timestamp (sibling)" entry
+       (function my/org-capture-goto-parent)
+       "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:")
+      ("E" "Entry w/ timestamp (child)" entry
+       (function my/org-capture-goto-current)
+       "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:")
+      ("g" "Videogame" entry
        (file+headline "videogames.org" "Библиотека")
        "** %?\n:PROPERTIES:\n:RELEASE_DATE:\n:DEVELOPER:\n:PUBLISHER:\n:FIRST_LAUNCH:\n:LAST_LAUNCH:\n:PLAYTIME:\n:END:\n"
        :prepare-finalize org-id-get-create)
@@ -34,3 +40,18 @@
        (file+headline "log/ideas.org" "Обдумать")
        "** IDEA %?")
       ))
+
+;; Capture targets relative to the cursor
+(defun my/org-capture-goto-current ()
+  "Capture target: the heading at point, so the entry becomes its child."
+  (unless (derived-mode-p 'org-mode)
+    (user-error "Not in an org-mode buffer"))
+  (org-back-to-heading t))
+
+(defun my/org-capture-goto-parent ()
+  "Capture target: the parent of the heading at point, so the entry becomes
+its sibling.  At top level, target the end of the file instead."
+  (unless (derived-mode-p 'org-mode)
+    (user-error "Not in an org-mode buffer"))
+  (unless (org-up-heading-safe)
+    (goto-char (point-max))))
