@@ -24,3 +24,14 @@ If answering a question needs something outside the repository (for example
 the source of a package function), ask the user first, even if access was
 granted in an earlier prompt, or answer from general
 knowledge and say that it was not checked against the installed version.
+
+## Code comments
+
+Do not write excessive comments. Add a comment only when it explains something
+the code cannot say itself: a non-obvious reason, a workaround, or a gotcha.
+
+- Do not restate what the code does (`;; set the variable`, `;; loop over items`).
+- Do not add comments describing a change you made (`;; added for X`, `;; fixed`).
+- Prefer a clear function/variable name or a docstring over a comment.
+- Keep necessary comments to one short line where possible.
+- Refer to comments added by user for the style guidelines
