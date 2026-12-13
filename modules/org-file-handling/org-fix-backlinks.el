@@ -1,17 +1,4 @@
-;;; modules/org-fix-backlinks.el -*- lexical-binding: t; -*-
-
-(defun my/org-fix-backlinks--contains-p (file string)
-  "Return non-nil if FILE (or its buffer, when visited) contains STRING."
-  (if-let* ((buf (find-buffer-visiting file)))
-      (with-current-buffer buf
-        (save-excursion
-          (save-restriction
-            (widen)
-            (goto-char (point-min))
-            (search-forward string nil t))))
-    (with-temp-buffer
-      (insert-file-contents file)
-      (search-forward string nil t))))
+;;; modules/org-file-handling/org-fix-backlinks.el -*- lexical-binding: t; -*-
 
 (defun my/org-fix-backlinks--in-buffer (old new)
   "Repoint file: links to OLD in the current buffer to NEW.
@@ -21,9 +8,7 @@ Return the number of updated links."
     (goto-char (point-min))
     (while (search-forward (file-name-nondirectory old) nil t)
       ;; from match start: at the end of a plain link the context isn't the link
-      (when-let* ((link (save-excursion
-                          (goto-char (match-beginning 0))
-                          (org-element-lineage (org-element-context) '(link) t)))
+      (when-let* ((link (my/org--link-at (match-beginning 0)))
                   ((string= (org-element-property :type link) "file"))
                   (path (org-element-property :path link))
                   ((string= (expand-file-name path dir) old)))
@@ -45,17 +30,16 @@ Return the number of updated links."
         (new (expand-file-name new))
         (links 0)
         (files 0))
-    (dolist (file (directory-files-recursively org-roam-directory "\\.org\\'"))
+    (dolist (file (my/org--files))
       ;; a save below can rename another note via the slug hook
       (when (and (file-exists-p file)
-                 (my/org-fix-backlinks--contains-p file (file-name-nondirectory old)))
+                 (my/org--file-contains-p file (file-name-nondirectory old)))
         (let ((n (my/org--call-in-file
                   file
                   (lambda ()
                     (let ((n (my/org-fix-backlinks--in-buffer old new)))
                       (when (> n 0)
-                        (let ((my/inhibit-org-update-modified t))
-                          (save-buffer)))
+                        (my/org--save-keeping-modified))
                       n)))))
           (when (> n 0)
             (cl-incf links n)
@@ -67,9 +51,11 @@ Return the number of updated links."
   "Repoint file: links to OLD so they point to the current file.
 OLD is taken from the :PREV_FILENAME: property, or asked for."
   (interactive
-   (list (if-let* ((prev (org-entry-get (point-min) "PREV_FILENAME")))
+   (list (if-let* ((prev (my/org--file-property "PREV_FILENAME")))
              (expand-file-name prev)
            (read-file-name "Old file name: "))))
   (unless buffer-file-name
     (user-error "Buffer is not visiting a file"))
   (my/org-fix-backlinks--run old buffer-file-name))
+
+(add-hook 'my/org-update-filename-slug-functions #'my/org-fix-backlinks--run)

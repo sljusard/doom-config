@@ -5,25 +5,19 @@
   "Replace `#+AUTHOR: OLD' with `#+AUTHOR: NEW' in every .org file under `org-directory'."
   (interactive (list (read-string "Old author: ")
                      (read-string "New author: ")))
-  (let ((files (directory-files-recursively org-directory "\\.org\\'"))
+  (let ((re (format "^[ \t]*#\\+AUTHOR:[ \t]*%s[ \t]*$" (regexp-quote old)))
         (n 0))
-    (dolist (file files)
-      (let* ((visiting (find-buffer-visiting file))
-             (buf (or visiting (find-file-noselect file t)))
-             (changed nil))
-        (with-current-buffer buf
-          (save-excursion
-            (goto-char (point-min))
-            (let ((case-fold-search t))
-              (while (re-search-forward
-                      (format "^[ \t]*#\\+AUTHOR:[ \t]*%s[ \t]*$" (regexp-quote old))
-                      nil t)
-                (replace-match (concat "#+AUTHOR: " new) t t)
-                (setq changed t))))
-          (when changed
-            (let ((my/inhibit-org-update-modified t))
-              (save-buffer))
-            (cl-incf n)))
-        (when (and (not visiting) (buffer-live-p buf))
-          (kill-buffer buf))))
+    (dolist (file (my/org--files org-directory))
+      (my/org--call-in-file
+       file
+       (lambda ()
+         (let ((case-fold-search t)
+               (changed nil))
+           (goto-char (point-min))
+           (while (re-search-forward re nil t)
+             (replace-match (concat "#+AUTHOR: " new) t t)
+             (setq changed t))
+           (when changed
+             (my/org--save-keeping-modified)
+             (cl-incf n))))))
     (message "Updated #+AUTHOR in %d file(s)." n)))

@@ -1,4 +1,7 @@
-;;; modules/org-update-filename-slug.el -*- lexical-binding: t; -*-
+;;; modules/org-file-handling/org-update-filename-slug.el -*- lexical-binding: t; -*-
+
+(defvar my/org-update-filename-slug-functions nil
+  "Functions called with OLD-FILE and NEW-FILE after a slug rename.")
 
 (defvar my/org-update-filename-slug-rules
   '(("roam/"         . "\\(?:[0-9]\\{14\\}-\\)?")
@@ -40,10 +43,10 @@ Return the new path, or nil."
         (set-visited-file-name new-file t t)
         (org-roam-db-clear-file old-file)
         (org-roam-db-update-file new-file)
-        (org-entry-put (point-min) "PREV_FILENAME" old-name)
+        (my/org--set-file-property "PREV_FILENAME" old-name)
         ;; re-runs this hook, but the name matches the title now
         (save-buffer)
-        (my/org-fix-backlinks--run old-file new-file)
+        (run-hook-with-args 'my/org-update-filename-slug-functions old-file new-file)
         new-file)))))
 
 (defun my/org-update-filename-slug ()
@@ -67,14 +70,14 @@ Only files covered by `my/org-update-filename-slug-rules' are checked."
     (dolist (rule my/org-update-filename-slug-rules)
       (let ((dir (expand-file-name (car rule) org-roam-directory)))
         (when (file-directory-p dir)
-          (dolist (file (directory-files-recursively dir "\\.org\\'"))
-            (let* ((visiting (find-buffer-visiting file))
-                   (buf (or visiting (find-file-noselect file t))))
-              (with-current-buffer buf
-                (when (my/org-update-filename-slug--rename)
-                  (cl-incf n)))
-              (when (and (not visiting) (buffer-live-p buf))
-                (kill-buffer buf)))))))
+          (dolist (file (my/org--files dir))
+            ;; an earlier rename's hooks may have renamed this file already
+            (when (file-exists-p file)
+              (my/org--call-in-file
+               file
+               (lambda ()
+                 (when (my/org-update-filename-slug--rename)
+                   (cl-incf n)))))))))
     (message "Renamed %d file(s)." n)))
 
 (after! org-roam
