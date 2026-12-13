@@ -26,12 +26,14 @@
 )
 
 (setq org-capture-templates
-    '(("e" "Entry w/ timestamp (sibling)" entry
+    '(("e" "Entry [TS+ID] (sibling)" entry
        (function my/org-capture-goto-parent)
-       "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:")
-      ("E" "Entry w/ timestamp (child)" entry
+       "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:"
+       :prepare-finalize org-id-get-create)
+      ("E" "Entry [TS+ID] (child)" entry
        (function my/org-capture-goto-current)
-       "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:")
+       "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:"
+       :prepare-finalize org-id-get-create)
       ("g" "Videogame" entry
        (file+headline "videogames.org" "Библиотека")
        "** %?\n:PROPERTIES:\n:RELEASE_DATE:\n:DEVELOPER:\n:PUBLISHER:\n:FIRST_LAUNCH:\n:LAST_LAUNCH:\n:PLAYTIME:\n:END:\n"
@@ -55,3 +57,10 @@ its sibling.  At top level, target the end of the file instead."
     (user-error "Not in an org-mode buffer"))
   (unless (org-up-heading-safe)
     (goto-char (point-max))))
+
+
+;; =================
+;; === FOOTNOTES ===
+;; =================
+;; - It's not viable to move 'Entry [TS+ID]' templates to 'org-roam-capture-templates' for auto ID acquisition
+;; due to the lack of 'function' support. Just leave it in 'org-capture-templates' with ':prepare-finalize'
