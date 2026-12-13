@@ -40,6 +40,10 @@ Return the new path, or nil."
         (set-visited-file-name new-file t t)
         (org-roam-db-clear-file old-file)
         (org-roam-db-update-file new-file)
+        (org-entry-put (point-min) "PREV_FILENAME" old-name)
+        ;; re-runs this hook, but the name matches the title now
+        (save-buffer)
+        (my/org-fix-backlinks--run old-file new-file)
         new-file)))))
 
 (defun my/org-update-filename-slug ()

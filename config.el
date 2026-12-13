@@ -11,6 +11,7 @@
 (load! "modules/org-scripts.el")
 (load! "modules/org-update-filename-slug.el")
 (load! "modules/org-toggle-link-type.el")
+(load! "modules/org-fix-backlinks.el")
 
 ;; Some functionality uses this to identify you, e.g. GPG configuration, email
 ;; clients, file templates and snippets. It is optional.
