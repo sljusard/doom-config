@@ -9,7 +9,7 @@
             :unnarrowed t)
             ("p" "Project" plain "%?"
             :target (file+head "log/projects/project-%<%Y>-%(my/org-roam-project-next-index)-${slug}.org"
-                                "#+TITLE: ${title}\n#+AUTHOR: Denis Slyusar\n#+CATEGORY: Project\n#+STARTUP: show2levels\n* PROJ ${title}")
+                                "#+TITLE: ${title}\n#+AUTHOR: Denis Slyusar\n#+CATEGORY: Project\n#+STARTUP: show2levels\n* PROJ ${title} [%]")
             :unnarrowed t)
             ("j" "Journal" entry "* %<%d> %? %<%Y>"
             :target (file+head "log/journals/journal-%<%Y>-%<%m>.org"
