@@ -9,23 +9,22 @@
 only if :CREATED: is present"
   (when (and (derived-mode-p 'org-mode)
              (not my/inhibit-org-update-modified))
-    (save-excursion
-      (goto-char (point-min))
-      (while (re-search-forward "^\\([ \t]*\\):CREATED:.*$" nil t)
-        (let ((indent (match-string 1))
-              (created-end (line-end-position))
-              (drawer-end (save-excursion
-                            (re-search-forward "^[ \t]*:END:[ \t]*$" nil t)
-                            (line-beginning-position))))
-          ;; works only if :CREATED: is in the property drawer
-          (when drawer-end
-            (save-excursion
+    (let ((stamp (format-time-string (org-time-stamp-format t 'inactive))))
+      (save-excursion
+        (goto-char (point-min))
+        (while (re-search-forward "^\\([ \t]*\\):CREATED:.*$" nil t)
+          (let ((indent (match-string 1))
+                (created-end (line-end-position))
+                (drawer-end (save-excursion
+                              (re-search-forward "^[ \t]*:END:[ \t]*$" nil t)
+                              (line-beginning-position))))
+            ;; rorks only if :CREATED: is in the property drawer
+            (when drawer-end
               (goto-char created-end)
-              (when (re-search-forward "^[ \t]*:MODIFIED:.*\n" drawer-end t)
-                (replace-match "")))
-            (goto-char created-end)
-            (insert (format "\n%s:MODIFIED: %s"
-                            indent
-                            (format-time-string (org-time-stamp-format t 'inactive))))))))))
+              (if (re-search-forward "^[ \t]*:MODIFIED:[ \t]*\\(.*?\\)[ \t]*$" drawer-end t)
+                  ;; rewriting an unchanged value would still add undo entries
+                  (unless (string= (match-string 1) stamp)
+                    (replace-match stamp t t nil 1))
+                (insert (format "\n%s:MODIFIED: %s" indent stamp))))))))))
 
 (add-hook 'before-save-hook #'my/org-update-modified)
