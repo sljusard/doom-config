@@ -7,6 +7,7 @@
 (load! "modules/org-transliteration.el")
 (load! "modules/org-templates.el")
 (load! "modules/org-timestamps")
+(load! "modules/org-autosave")
 
 ;; Some functionality uses this to identify you, e.g. GPG configuration, email
 ;; clients, file templates and snippets. It is optional.
