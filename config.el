@@ -4,8 +4,8 @@
 ;; Place your private configuration here! Remember, you do not need to run 'doom
 ;; sync' after modifying this file!
 
-(load! "modules/transliteration")
-(load! "modules/templates.el")
+(load! "modules/org-transliteration.el")
+(load! "modules/org-templates.el")
 (load! "modules/org-timestamps")
 
 ;; Some functionality uses this to identify you, e.g. GPG configuration, email
