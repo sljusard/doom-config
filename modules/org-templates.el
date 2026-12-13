@@ -13,14 +13,14 @@
             :unnarrowed t)
             ("j" "Journal" entry "* %<%d> %? %<%Y>"
             :target (file+head "log/journals/journal-%<%Y>-%<%m>.org"
-                            "#+TITLE: ${title}\n#+AUTHOR: Denis Slyusar\n#+STARTUP: fold\n")
+                            "#+TITLE: ${title}\n#+AUTHOR: Denis Slyusar\n#+STARTUP: fold\n#+FILETAGS: :journal:")
             :unnarrowed t)
             ))
 
     (setq org-roam-dailies-capture-templates
         '(("j" "Journal" entry "* %<%d> %(my/month-russian-genitive) %<%Y>\n%?"
             :target (file+head "journals/journal-%<%Y>-%<%m>.org"
-                            "#+TITLE: ${title}\n#+AUTHOR: Denis Slyusar\n#+STARTUP: fold\n")
+                            "#+TITLE: ${title}\n#+AUTHOR: Denis Slyusar\n#+STARTUP: fold\n#+FILETAGS: :journal:")
             :unnarrowed t
             :prepare-finalize org-id-get-create)))
 )
