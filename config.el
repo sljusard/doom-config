@@ -10,6 +10,7 @@
 (load! "modules/org-autosave.el")
 (load! "modules/org-scripts.el")
 (load! "modules/org-file-handling/org-file-handling.el")
+(load! "modules/dashboard.el")
 
 ;; Some functionality uses this to identify you, e.g. GPG configuration, email
 ;; clients, file templates and snippets. It is optional.
