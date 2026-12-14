@@ -58,6 +58,28 @@ its sibling.  At top level, target the end of the file instead."
   (unless (org-up-heading-safe)
     (goto-char (point-max))))
 
+;; Helper function for proper month naming in 'org-roam-dailies-capture' entries
+(defun my/month-russian-genitive (&optional time)
+  "%m override in Russian (genitive case)"
+  (let ((month (string-to-number (format-time-string "%m" time))))
+    (nth (1- month)
+        '("января" "февраля" "марта" "апреля" "мая" "июня"
+        "июля" "августа" "сентября" "октября" "ноября" "декабря"))))
+
+;; Helper function for 'org-roam-capture' project file numeration
+(defun my/org-roam-project-next-index ()
+  "Return next index number for current year project"
+  (let* ((year (format-time-string "%Y"))
+        (dir (expand-file-name "log/projects/" org-roam-directory))
+        (pattern (concat "^project-" year "-\\([0-9]\\{3\\}\\)"))
+        (files (directory-files dir nil pattern))
+        (numbers (mapcar
+                (lambda (f)
+                    (when (string-match pattern f)
+                    (string-to-number (match-string 1 f))))
+                files))
+        (numbers (delq nil numbers)))
+    (format "%03d" (1+ (if numbers (apply #'max numbers) 0)))))
 
 ;; =================
 ;; === FOOTNOTES ===
