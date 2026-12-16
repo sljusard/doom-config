@@ -70,13 +70,6 @@
 
 (setq org-hide-emphasis-markers t)
 
-(add-hook 'org-mode-hook
-          (lambda ()
-            (progn
-              (setq left-margin-width 2)
-              (setq right-margin-width 2)
-              (set-window-buffer nil (current-buffer)))))
-
 (setq calendar-week-start-day 1)
 
 ;; 'org-roam' settings
