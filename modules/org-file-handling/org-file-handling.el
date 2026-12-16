@@ -1,8 +1,8 @@
 ;;; modules/org-file-handling/org-file-handling.el -*- lexical-binding: t; -*-
 
-(load! "org-update-filename-slug")
-(load! "org-toggle-link-type")
-(load! "org-fix-backlinks")
+(load! "org-update-filename-slug.el")
+(load! "org-toggle-link-type.el")
+(load! "org-fix-backlinks.el")
 
 (defun my/org--files (&optional dir)
   "Return all .org files under DIR, `org-roam-directory' by default."

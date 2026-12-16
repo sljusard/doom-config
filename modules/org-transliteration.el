@@ -1,4 +1,4 @@
-;; modules/org-transliteration.el -*- lexical-binding: t; -*-
+;;; modules/org-transliteration.el -*- lexical-binding: t; -*-
 
 ;; ================================================ ;;
 ;; === 'org-roam' node RU -> EN transliteration === ;;
@@ -22,8 +22,8 @@ Depends on `my/sbgn-y-triggers'.")
     "Cyrillic characters after which е romanizes as ye rather than e.
 The ten vowels plus й, ъ and ь.")
 
-   (defun my/translit-sbgn (str)
-     "Romanize STR from Russian Cyrillic using simplified BGN/PCGN."
+  (defun my/translit-sbgn (str)
+    "Romanize STR from Russian Cyrillic using simplified BGN/PCGN."
     (let ((prev nil)   ; previous Cyrillic char, nil at a word boundary
           (acc  nil))
       (dolist (ch (append str nil))
