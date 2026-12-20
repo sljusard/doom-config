@@ -8,6 +8,7 @@
 (load! "modules/dashboard.el")
 (load! "modules/keyboard.el")
 (load! "modules/elfeed.el")
+(load! "modules/treemacs.el")
 
 ;; Some functionality uses this to identify you, e.g. GPG configuration, email
 ;; clients, file templates and snippets. It is optional.
