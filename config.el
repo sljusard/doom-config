@@ -7,6 +7,7 @@
 (load! "modules/org/org-mode.el")
 (load! "modules/dashboard.el")
 (load! "modules/keyboard.el")
+(load! "modules/elfeed.el")
 
 ;; Some functionality uses this to identify you, e.g. GPG configuration, email
 ;; clients, file templates and snippets. It is optional.
@@ -54,37 +55,6 @@
 ;; This determines the style of line numbers in effect. If set to `nil', line
 ;; numbers are disabled. For relative line numbers, set this to `relative'.
 (setq display-line-numbers-type t)
-
-;; 'elfeed' settings
-;; (setq elfeed-feeds
-;;      '(("https://www.factorio.com/blog/rss" videogame)
-;;        ("https://planet.emacslife.com/atom.xml" software)
-;;        ("https://ru.themoscowtimes.com/rss/news" news politics)
-;;        ("https://www.nasa.gov/feeds/iotd-feed" space)))
-
-(map! :leader
-     "e o" #'elfeed)
-(map! :leader
-     "e t" #'elfeed-tree)
-
-;; Render image enclosures (e.g. the NASA "Image of the Day" feed) inline in the
-;; entry buffer. By default elfeed only lists them as links under "Enclosures:".
-(after! elfeed-show
-  (defadvice! +rss-show-enclosure-images-a (&rest _)
-    :after #'elfeed-show-refresh
-    (when-let* ((entry elfeed-show-entry)
-                (enclosures (elfeed-entry-enclosures entry)))
-      (let ((inhibit-read-only t))
-        (save-excursion
-          (goto-char (point-max))
-          (dolist (enc enclosures)
-            (let ((url  (car enc))
-                  (type (cadr enc)))
-              (when (and (stringp url)
-                         (or (and (stringp type) (string-prefix-p "image/" type))
-                             (string-match-p "\\.\\(?:png\\|jpe?g\\|gif\\|webp\\)\\(?:\\?.*\\)?\\'" url)))
-                (insert "\n")
-                (elfeed-insert-html (format "<img src=\"%s\">" url))))))))))
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
 ;; `with-eval-after-load' block, otherwise Doom's defaults may override your
