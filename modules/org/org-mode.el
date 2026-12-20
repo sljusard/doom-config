@@ -7,6 +7,7 @@
 (load! "org-lib.el")
 (load! "org-timestamps.el")
 (load! "org-roam.el")
+(load! "org-graph-view.el")
 (load! "org-attach.el")
 (load! "org-templates.el")
 (load! "org-autosave.el")
