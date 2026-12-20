@@ -11,6 +11,9 @@
 
 (package! reverse-im)
 (package! elfeed-goodies :disable t)
+(package! org-modern)
+(package! org-appear)
+(package! visual-fill-column)
 
 ;; To install SOME-PACKAGE from MELPA, ELPA or emacsmirror:
 ;; (package! some-package)
