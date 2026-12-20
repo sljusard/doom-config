@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 ## File access: repository only
 
