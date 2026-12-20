@@ -1,4 +1,4 @@
-;;; modules/org-file-handling/org-update-filename-slug.el -*- lexical-binding: t; -*-
+;;; modules/org/file-handling/org-update-filename-slug.el -*- lexical-binding: t; -*-
 
 (defvar my/org-update-filename-slug-functions nil
   "Functions called with OLD-FILE and NEW-FILE after a slug rename.")

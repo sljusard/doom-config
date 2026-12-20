@@ -1,4 +1,4 @@
-;;; modules/org-file-handling/org-fix-backlinks.el -*- lexical-binding: t; -*-
+;;; modules/org/file-handling/org-fix-backlinks.el -*- lexical-binding: t; -*-
 
 (defun my/org-fix-backlinks--in-buffer (old new)
   "Repoint file: links to OLD in the current buffer to NEW.

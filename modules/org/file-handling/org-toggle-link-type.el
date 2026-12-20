@@ -1,4 +1,4 @@
-;;; modules/org-file-handling/org-toggle-link-type.el -*- lexical-binding: t; -*-
+;;; modules/org/file-handling/org-toggle-link-type.el -*- lexical-binding: t; -*-
 
 (defun my/org--id-to-file-target (id)
   "Return a file: link target, relative to the current file, for ID."

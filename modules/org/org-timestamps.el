@@ -1,4 +1,4 @@
-;;; modules/org-timestamps.el -*- lexical-binding: t; -*-
+;;; modules/org/org-timestamps.el -*- lexical-binding: t; -*-
 
 (defvar my/inhibit-org-update-modified nil
   "When non-nil, `my/org-update-modified' does nothing.")

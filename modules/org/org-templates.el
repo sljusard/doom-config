@@ -1,4 +1,4 @@
-;;; modules/org-templates.el -*- lexical-binding: t; -*-
+;;; modules/org/org-templates.el -*- lexical-binding: t; -*-
 
 (after! org-roam
     (setq org-roam-capture-templates

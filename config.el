@@ -4,7 +4,7 @@
 ;; Place your private configuration here! Remember, you do not need to run 'doom
 ;; sync' after modifying this file!
 
-(load! "modules/org-mode.el")
+(load! "modules/org/org-mode.el")
 (load! "modules/dashboard.el")
 
 ;; Some functionality uses this to identify you, e.g. GPG configuration, email

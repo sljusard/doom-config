@@ -1,4 +1,4 @@
-;;; modules/org-autosave.el -*- lexical-binding: t; -*-
+;;; modules/org/org-autosave.el -*- lexical-binding: t; -*-
 
 (defun my/org-autosave-p ()
   (and buffer-file-name (derived-mode-p 'org-mode)))

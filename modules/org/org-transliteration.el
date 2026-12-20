@@ -1,4 +1,4 @@
-;;; modules/org-transliteration.el -*- lexical-binding: t; -*-
+;;; modules/org/org-transliteration.el -*- lexical-binding: t; -*-
 
 ;; ================================================ ;;
 ;; === 'org-roam' node RU -> EN transliteration === ;;

@@ -1,4 +1,4 @@
-;;; modules/org-file-handling/org-file-handling.el -*- lexical-binding: t; -*-
+;;; modules/org/file-handling/org-file-handling.el -*- lexical-binding: t; -*-
 
 (load! "org-update-filename-slug.el")
 (load! "org-toggle-link-type.el")

@@ -1,4 +1,4 @@
-;;; modules/org-scripts.el -*- lexical-binding: t; -*-
+;;; modules/org/org-scripts.el -*- lexical-binding: t; -*-
 
 ;; #+AUTHOR replacer
 (defun my/org-replace-author (old new)
