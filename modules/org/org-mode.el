@@ -16,10 +16,8 @@
 (load! "file-handling/org-fix-backlinks.el")
 
 (setq org-agenda-files
-      '("~/org/log/"
-        "~/org/log/journals/"
-        "~/org/log/tasks/"
-        "~/org/log/projects/"))
+      (mapcar (lambda (dir) (expand-file-name dir org-directory))
+              '("log/" "log/journals/" "log/tasks/" "log/projects/")))
 
 (setq org-hide-emphasis-markers t)
 

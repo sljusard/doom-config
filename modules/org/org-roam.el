@@ -1,7 +1,7 @@
 ;;; modules/org/org-roam.el -*- lexical-binding: t; -*-
 
-(setq org-roam-directory "~/org/")
-(setq org-roam-db-location "~/org/org-roam.db")
+(setq org-roam-directory org-directory)
+(setq org-roam-db-location (expand-file-name "org-roam.db" org-directory))
 (setq org-roam-dailies-directory "log/")
 (org-roam-db-autosync-mode)
 
