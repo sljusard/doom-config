@@ -1,4 +1,9 @@
-;;; modules/org/org-transliteration.el -*- lexical-binding: t; -*-
+;;; modules/org/org-roam.el -*- lexical-binding: t; -*-
+
+(setq org-roam-directory "~/org/")
+(setq org-roam-db-location "~/org/org-roam.db")
+(setq org-roam-dailies-directory "log/")
+(org-roam-db-autosync-mode)
 
 ;; ================================================ ;;
 ;; === 'org-roam' node RU -> EN transliteration === ;;

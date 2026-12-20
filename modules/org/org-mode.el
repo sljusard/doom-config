@@ -1,8 +1,13 @@
 ;;; modules/org/org-mode.el -*- lexical-binding: t; -*-
 
+;; If you use `org' and don't want your org files in the default location below,
+;; change `org-directory'. It must be set before org loads!
+(setq org-directory "~/org/")
+
 (load! "org-lib.el")
 (load! "org-timestamps.el")
-(load! "org-transliteration.el")
+(load! "org-roam.el")
+(load! "org-attach.el")
 (load! "org-templates.el")
 (load! "org-autosave.el")
 (load! "org-scripts.el")
@@ -10,9 +15,6 @@
 (load! "file-handling/org-toggle-link-type.el")
 (load! "file-handling/org-fix-backlinks.el")
 
-;; If you use `org' and don't want your org files in the default location below,
-;; change `org-directory'. It must be set before org loads!
-(setq org-directory "~/org/")
 (setq org-agenda-files
       '("~/org/log/"
         "~/org/log/journals/"
@@ -22,19 +24,6 @@
 (setq org-hide-emphasis-markers t)
 
 (setq calendar-week-start-day 1)
-
-;; 'org-roam' settings
-(setq org-roam-directory "~/org/")
-(setq org-roam-db-location "~/org/org-roam.db")
-(setq org-roam-dailies-directory "log/")
-(org-roam-db-autosync-mode)
-
-
-;; 'org-attach' settings
-(setq org-attach-use-inheritance t)
-(setq org-startup-with-inline-images t)
-(setq org-attach-auto-tag nil)
-(setq org-image-max-width 300)
 
 ;; time settings
 ;; (setenv "TZ" "UTC0")
@@ -67,17 +56,3 @@
         ("archived" . ?a)
         ("temp" . ?t)
         ))
-
-;; 'org-attach' file renamer
-(after! org-attach
-  (defun my/org-attach-rename-on-attach (file)
-    "Rename attachment on copying it to org-attach folder."
-    (let* ((ext (file-name-extension file t))
-           (new-name (concat (format-time-string "image-%Y%m%d%H%M%S" nil t) ext))
-           (temp-path (expand-file-name new-name temporary-file-directory)))
-      (copy-file file temp-path t)
-      temp-path))
-  (advice-add 'org-attach-attach :filter-args
-              (lambda (args)
-                (cons (my/org-attach-rename-on-attach (car args))
-                      (cdr args)))))
