@@ -9,7 +9,10 @@
          (org-agenda-finalize . org-modern-agenda))
   :config
   ;; Boxed timestamps may clash with the %z in `org-timestamp-formats'.
-  (setq org-modern-timestamp nil))
+  (setq org-modern-timestamp nil)
+  (setq org-modern-todo nil)
+  (setq org-modern-checkbox nil)
+  (setq org-modern-priority nil))
 
 (use-package! org-appear
   :hook (org-mode . org-appear-mode)
