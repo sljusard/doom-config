@@ -118,3 +118,18 @@ Context-free. Non-Cyrillic characters pass through. Output is lowercase."
   (add-hook 'window-buffer-change-functions #'my/org-roam-show-backlinks))
 
 (map! :leader "n r r" #'my/org-roam-toggle-backlinks)
+
+;; ================== ;;
+;; === Graph view === ;;
+;; ================== ;;
+
+(use-package! org-roam-ui
+  :after org-roam
+  :commands (org-roam-ui-mode org-roam-ui-open)
+  :config
+  (setq org-roam-ui-sync-theme t
+        org-roam-ui-follow t
+        org-roam-ui-update-on-save t
+        org-roam-ui-open-on-start t))
+
+(map! :leader "n r g" #'org-roam-ui-open)
