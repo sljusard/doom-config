@@ -54,3 +54,10 @@
         ("archived" . ?a)
         ("temp" . ?t)
         ))
+
+(defun my/open-org-index ()
+  "Open index.org in `org-directory'."
+  (interactive)
+  (find-file (expand-file-name "index.org" org-directory)))
+
+(map! :leader "n i" #'my/open-org-index)
