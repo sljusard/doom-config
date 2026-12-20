@@ -130,6 +130,6 @@ Context-free. Non-Cyrillic characters pass through. Output is lowercase."
   (setq org-roam-ui-sync-theme t
         org-roam-ui-follow t
         org-roam-ui-update-on-save t
-        org-roam-ui-open-on-start t))
+        org-roam-ui-open-on-start nil))
 
 (map! :leader "n r g" #'org-roam-ui-open)
