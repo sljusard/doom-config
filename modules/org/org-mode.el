@@ -1,11 +1,14 @@
 ;;; modules/org/org-mode.el -*- lexical-binding: t; -*-
 
+(load! "org-lib.el")
+(load! "org-timestamps.el")
 (load! "org-transliteration.el")
 (load! "org-templates.el")
-(load! "org-timestamps.el")
 (load! "org-autosave.el")
 (load! "org-scripts.el")
-(load! "file-handling/org-file-handling.el")
+(load! "file-handling/org-update-filename-slug.el")
+(load! "file-handling/org-toggle-link-type.el")
+(load! "file-handling/org-fix-backlinks.el")
 
 ;; If you use `org' and don't want your org files in the default location below,
 ;; change `org-directory'. It must be set before org loads!

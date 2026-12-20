@@ -1,8 +1,5 @@
 ;;; modules/org/org-timestamps.el -*- lexical-binding: t; -*-
 
-(defvar my/inhibit-org-update-modified nil
-  "When non-nil, `my/org-update-modified' does nothing.")
-
 ;; Automatic ':MODIFIED:' property in 'org-mode'
 (defun my/org-update-modified ()
   "Updates or creates :MODIFIED: property. Will work

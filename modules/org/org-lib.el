@@ -1,8 +1,7 @@
-;;; modules/org/file-handling/org-file-handling.el -*- lexical-binding: t; -*-
+;;; modules/org/org-lib.el -*- lexical-binding: t; -*-
 
-(load! "org-update-filename-slug.el")
-(load! "org-toggle-link-type.el")
-(load! "org-fix-backlinks.el")
+(defvar my/inhibit-org-update-modified nil
+  "When non-nil, `my/org-update-modified' does nothing.")
 
 (defun my/org--files (&optional dir)
   "Return all .org files under DIR, `org-roam-directory' by default."
