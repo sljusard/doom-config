@@ -81,3 +81,40 @@ Context-free. Non-Cyrillic characters pass through. Output is lowercase."
 
 ;;  (advice-add 'org-roam-node-slug :override #'my/org-roam-slug) ;; disable for using default slug
 )
+
+;; ========================= ;;
+;; === Backlinks sidebar === ;;
+;; ========================= ;;
+
+(defvar my/org-roam-backlinks-sidebar t
+  "When non-nil, keep the backlinks buffer shown beside org-roam notes.")
+
+(defun my/org-roam-show-backlinks (&optional _frame)
+  "Show the backlinks sidebar when the selected window visits an org-roam note."
+  (when (and my/org-roam-backlinks-sidebar
+             (not (eq (org-roam-buffer--visibility) 'visible))
+             (with-current-buffer (window-buffer)
+               (and buffer-file-name
+                    (not (bound-and-true-p org-capture-mode))
+                    (org-roam-file-p))))
+    (org-roam-buffer-toggle)))
+
+(defun my/org-roam-toggle-backlinks ()
+  "Toggle the backlinks sidebar and whether it reopens on its own."
+  (interactive)
+  (setq my/org-roam-backlinks-sidebar
+        (not (eq (org-roam-buffer--visibility) 'visible)))
+  (org-roam-buffer-toggle))
+
+(set-popup-rule! "^\\*org-roam\\*$"
+  :side 'right :width 0.3 :quit nil :ttl nil :select nil :modeline nil)
+
+(after! org-roam
+  ;; The unlinked references section needs ripgrep built with PCRE2.
+  (setq org-roam-mode-sections
+        '(org-roam-backlinks-section
+          org-roam-reflinks-section
+          org-roam-unlinked-references-section))
+  (add-hook 'window-buffer-change-functions #'my/org-roam-show-backlinks))
+
+(map! :leader "n r r" #'my/org-roam-toggle-backlinks)
