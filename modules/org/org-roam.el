@@ -86,24 +86,25 @@ Context-free. Non-Cyrillic characters pass through. Output is lowercase."
 ;; === Backlinks sidebar === ;;
 ;; ========================= ;;
 
-(defvar my/org-roam-backlinks-sidebar t
-  "When non-nil, keep the backlinks buffer shown beside org-roam notes.")
+(defun my/org-roam--outside-notes-p (buffer)
+  "Return non-nil if BUFFER visits a file or directory outside `org-roam-directory'."
+  (with-current-buffer buffer
+    (and (or buffer-file-name (derived-mode-p 'dired-mode))
+         (not (file-in-directory-p (or buffer-file-name default-directory)
+                                   org-roam-directory)))))
 
-(defun my/org-roam-show-backlinks (&optional _frame)
-  "Show the backlinks sidebar when the selected window visits an org-roam note."
-  (when (and my/org-roam-backlinks-sidebar
-             (not (eq (org-roam-buffer--visibility) 'visible))
-             (with-current-buffer (window-buffer)
-               (and buffer-file-name
-                    (not (bound-and-true-p org-capture-mode))
-                    (org-roam-file-p))))
+(defun my/org-roam-hide-backlinks-outside-notes (&optional _frame)
+  "Close the backlinks sidebar when the selected window leaves the notes."
+  (when (and (eq (org-roam-buffer--visibility) 'visible)
+             (my/org-roam--outside-notes-p (window-buffer)))
     (org-roam-buffer-toggle)))
 
 (defun my/org-roam-toggle-backlinks ()
-  "Toggle the backlinks sidebar and whether it reopens on its own."
+  "Toggle the backlinks sidebar; it can only be opened from an org-roam note."
   (interactive)
-  (setq my/org-roam-backlinks-sidebar
-        (not (eq (org-roam-buffer--visibility) 'visible)))
+  (unless (or (eq (org-roam-buffer--visibility) 'visible)
+              (and buffer-file-name (org-roam-file-p)))
+    (user-error "Not in an org-roam note"))
   (org-roam-buffer-toggle))
 
 (set-popup-rule! "^\\*org-roam\\*$"
@@ -115,6 +116,6 @@ Context-free. Non-Cyrillic characters pass through. Output is lowercase."
         '(org-roam-backlinks-section
           org-roam-reflinks-section
           org-roam-unlinked-references-section))
-  (add-hook 'window-buffer-change-functions #'my/org-roam-show-backlinks))
+  (add-hook 'window-buffer-change-functions #'my/org-roam-hide-backlinks-outside-notes))
 
 (map! :leader "n r r" #'my/org-roam-toggle-backlinks)
