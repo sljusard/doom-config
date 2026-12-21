@@ -26,11 +26,12 @@
 
 (setq calendar-week-start-day 1)
 
+(setq org-property-format "%s %s")
+
 ;; time settings
 ;; (setenv "TZ" "UTC0")
 (setq system-time-locale "C")
 (setq org-timestamp-formats '("%Y-%m-%d %a" . "%Y-%m-%d %a %H:%M %z"))
-(setq org-property-format "%s %s")
 
 ;; org-log
 (setq org-log-done 'time)
@@ -38,6 +39,10 @@
 (setq org-habit-show-habits-only-for-today nil)
 (setq org-agenda-start-with-log-mode t)
 (setq org-agenda-log-mode-items '(clock))
+
+(after! org
+  (setf (alist-get 'state org-log-note-headings)
+        "State %s from %S %t"))
 
 ;; close task "as of yesterday": repeaters (.+1d, ++1d) reschedule to today
 (map! :after org
