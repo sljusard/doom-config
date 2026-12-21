@@ -21,10 +21,10 @@
         org-appear-autoemphasis t
         org-appear-autosubmarkers t))
 
-(use-package! visual-fill-column
-  :hook (org-mode . visual-fill-column-mode)
-  :config
-  (setq-default visual-fill-column-width 100
-                visual-fill-column-center-text t))
+;; (use-package! visual-fill-column
+;;   :hook (org-mode . visual-fill-column-mode)
+;;   :config
+;;   (setq-default visual-fill-column-width 100
+;;                 visual-fill-column-center-text t))
 
-(add-hook 'org-mode-hook #'visual-line-mode)
+;; (add-hook 'org-mode-hook #'visual-line-mode)
