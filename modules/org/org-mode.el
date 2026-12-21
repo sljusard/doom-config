@@ -55,6 +55,7 @@
       "y" #'org-agenda-todo-yesterday)
 
 ;; tags
+(setq org-archive-tag "archived")
 (setq org-tag-alist
       '(("draft" . ?w)
         ("revise" . ?r)
@@ -62,6 +63,7 @@
         ("archived" . ?a)
         ("temp" . ?t)
         ))
+
 
 (defun my/open-org-index ()
   "Open index.org in `org-directory'."
