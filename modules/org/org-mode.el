@@ -14,6 +14,7 @@
 (load! "org-autosave.el")
 (load! "org-scripts.el")
 (load! "org-ui.el")
+(load! "org-tags.el")
 (load! "file-handling/org-update-filename-slug.el")
 (load! "file-handling/org-toggle-link-type.el")
 (load! "file-handling/org-fix-backlinks.el")
@@ -53,17 +54,6 @@
       :map org-agenda-mode-map
       :localleader
       "y" #'org-agenda-todo-yesterday)
-
-;; tags
-(setq org-archive-tag "archived")
-(setq org-tag-alist
-      '(("draft" . ?w)
-        ("revise" . ?r)
-        ("outdated" . ?o)
-        ("archived" . ?a)
-        ("temp" . ?t)
-        ))
-
 
 (defun my/open-org-index ()
   "Open index.org in `org-directory'."
