@@ -15,11 +15,17 @@
   (setq org-modern-priority nil))
 
 (use-package! org-appear
-  :hook (org-mode . org-appear-mode)
+  :defer t
   :config
   (setq org-appear-autolinks t
         org-appear-autoemphasis t
         org-appear-autosubmarkers t))
+
+(define-globalized-minor-mode my/global-org-appear-mode org-appear-mode
+  (lambda () (when (derived-mode-p 'org-mode) (org-appear-mode 1)))
+  :group 'org-appear)
+
+(map! :leader :desc "org-appear" "t a" #'my/global-org-appear-mode)
 
 ;; (use-package! visual-fill-column
 ;;   :hook (org-mode . visual-fill-column-mode)
