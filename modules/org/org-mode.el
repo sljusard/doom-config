@@ -4,7 +4,6 @@
 ;; change `org-directory'. It must be set before org loads!
 (setq org-directory "~/org/")
 
-(load! "org-lib.el")
 (load! "org-timestamps.el")
 (load! "org-roam.el")
 (load! "org-backlinks.el")

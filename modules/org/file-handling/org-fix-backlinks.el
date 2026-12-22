@@ -1,5 +1,7 @@
 ;;; modules/org/file-handling/org-fix-backlinks.el -*- lexical-binding: t; -*-
 
+(require 'my-org-lib (expand-file-name "../org-lib" (dir!)))
+
 (defun my/org-fix-backlinks--in-buffer (old new)
   "Repoint file: links to OLD in the current buffer to NEW.
 Return the number of updated links."

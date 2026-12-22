@@ -1,5 +1,7 @@
 ;;; modules/org/org-tags.el -*- lexical-binding: t; -*-
 
+(require 'my-org-lib (expand-file-name "org-lib" (dir!)))
+
 (setq org-tag-alist
       '(("draft" . ?w)
         ("revise" . ?r)

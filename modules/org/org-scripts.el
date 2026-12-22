@@ -1,5 +1,7 @@
 ;;; modules/org/org-scripts.el -*- lexical-binding: t; -*-
 
+(require 'my-org-lib (expand-file-name "org-lib" (dir!)))
+
 ;; #+AUTHOR replacer
 (defun my/org-replace-author (old new)
   "Replace `#+AUTHOR: OLD' with `#+AUTHOR: NEW' in every .org file under `org-directory'."

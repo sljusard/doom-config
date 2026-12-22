@@ -1,5 +1,7 @@
 ;;; modules/org/file-handling/org-toggle-link-type.el -*- lexical-binding: t; -*-
 
+(require 'my-org-lib (expand-file-name "../org-lib" (dir!)))
+
 (defun my/org--id-to-file-target (id)
   "Return a file: link target, relative to the current file, for ID."
   (require 'org-roam)

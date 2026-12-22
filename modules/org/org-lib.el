@@ -64,3 +64,5 @@ Return the end position of the new link."
       (goto-char beg)
       (insert (org-link-make-string target desc))
       (point))))
+
+(provide 'my-org-lib)

@@ -1,5 +1,7 @@
 ;;; modules/org/file-handling/org-update-filename-slug.el -*- lexical-binding: t; -*-
 
+(require 'my-org-lib (expand-file-name "../org-lib" (dir!)))
+
 (defvar my/org-update-filename-slug-functions nil
   "Functions called with OLD-FILE and NEW-FILE after a slug rename.")
 

@@ -1,5 +1,7 @@
 ;;; modules/org/org-timestamps.el -*- lexical-binding: t; -*-
 
+(require 'my-org-lib (expand-file-name "org-lib" (dir!)))
+
 ;; Automatic ':MODIFIED:' property in 'org-mode'
 (defun my/org-update-modified ()
   "Updates or creates :MODIFIED: property. Will work
