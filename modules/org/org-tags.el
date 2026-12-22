@@ -88,5 +88,10 @@ Return the number of changed headlines and #+FILETAGS lines."
           (when (> n 0)
             (cl-incf places n)
             (cl-incf files)))))
-    (message "Renamed :%s: to :%s: in %d place(s) across %d file(s)."
-             old new places files)))
+    (message "Renamed :%s: to :%s: in %d place(s) across %d file(s).%s"
+             old new places files
+             (if (or (assoc old org-tag-alist)
+                     (equal old org-archive-tag)
+                     (member old org-tags-exclude-from-inheritance))
+                 " It is also set in org-tags.el: update it there."
+               ""))))
