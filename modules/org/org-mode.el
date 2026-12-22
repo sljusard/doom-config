@@ -14,6 +14,7 @@
 (load! "org-scripts.el")
 (load! "org-ui.el")
 (load! "org-tags.el")
+(load! "org-agenda.el")
 (load! "file-handling/org-update-filename-slug.el")
 (load! "file-handling/org-toggle-link-type.el")
 (load! "file-handling/org-fix-backlinks.el")
