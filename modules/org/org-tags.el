@@ -11,8 +11,8 @@
             ("temp" . ?t)
             )))
 
-(setq org-archive-tag "archived")
-(setq org-tags-exclude-from-inheritance '("journal"))
+(setq org-archive-tag "ARCHIVE")
+(setq org-tags-exclude-from-inheritance '("journal" "log"))
 
 ;; ==================
 ;; === Tag rename ===
