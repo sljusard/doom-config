@@ -20,7 +20,7 @@
 
 (setq org-agenda-files
       (mapcar (lambda (dir) (expand-file-name dir org-directory))
-              '("log/" "log/journals/" "log/tasks/" "log/projects/")))
+              '("log/" "log/tasks/" "log/projects/")))
 
 (setq org-hide-emphasis-markers t)
 
