@@ -2,13 +2,14 @@
 
 (require 'my-org-lib (expand-file-name "org-lib" (dir!)))
 
-(setq org-tag-alist
-      '(("draft" . ?w)
-        ("revise" . ?r)
-        ("outdated" . ?o)
-        ("archived" . ?a)
-        ("temp" . ?t)
-        ))
+(after! org
+    (setq org-tag-alist
+        `(("draft" . ?w)
+            ("revise" . ?r)
+            ("outdated" . ?o)
+            (,org-archive-tag . ?a)
+            ("temp" . ?t)
+            )))
 
 (setq org-archive-tag "archived")
 (setq org-tags-exclude-from-inheritance '("journal"))
