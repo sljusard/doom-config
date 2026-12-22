@@ -21,11 +21,19 @@
         org-appear-autoemphasis t
         org-appear-autosubmarkers t))
 
+
+;; 'org-appear' toggle
 (define-globalized-minor-mode my/global-org-appear-mode org-appear-mode
   (lambda () (when (derived-mode-p 'org-mode) (org-appear-mode 1)))
   :group 'org-appear)
 
-(map! :leader :desc "org-appear" "t a" #'my/global-org-appear-mode)
+(defun my/toggle-org-appear ()
+  "Toggle `org-appear-mode' in all org buffers."
+  (interactive)
+  (my/global-org-appear-mode 'toggle)
+  (message "org-appear %s" (if my/global-org-appear-mode "enabled" "disabled")))
+
+(map! :leader :desc "org-appear" "t a" #'my/toggle-org-appear)
 
 ;; (use-package! visual-fill-column
 ;;   :hook (org-mode . visual-fill-column-mode)
