@@ -13,6 +13,10 @@
 (setq org-archive-tag "archived")
 (setq org-tags-exclude-from-inheritance '("journal"))
 
+;; ==================
+;; === Tag rename ===
+;; ==================
+
 (defconst my/org-rename-tag--filetags-re "^[ \t]*#\\+FILETAGS:\\(.*\\)$")
 
 (defun my/org-rename-tag--split (string)
