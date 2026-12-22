@@ -12,7 +12,7 @@
             )))
 
 (setq org-archive-tag "ARCHIVE")
-(setq org-tags-exclude-from-inheritance '("journal" "log"))
+(setq org-tags-exclude-from-inheritance '("journal" "log" "index"))
 
 ;; ==================
 ;; === Tag rename ===
