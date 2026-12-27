@@ -7,12 +7,29 @@
         `(("draft" . ?w)
             ("revise" . ?r)
             ("outdated" . ?o)
+            ("WIP" . ?W)
             (,org-archive-tag . ?a)
             ("temp" . ?t)
             )))
 
 (setq org-archive-tag "ARCHIVE")
 (setq org-tags-exclude-from-inheritance '("journal" "log" "index"))
+
+;; =============================
+;; === WIP tag functionality ===
+;; =============================
+
+(defun my/org-unfold-wip ()
+  "Reveal the path to each explicitly tagged WIP heading and expand its subtree."
+  (when (derived-mode-p 'org-mode)
+    (let ((org-use-tag-inheritance nil))
+      (org-map-entries
+       (lambda ()
+         (org-fold-show-context 'link)
+         (org-fold-show-subtree))
+       "WIP" nil 'archive))))
+
+(add-hook 'find-file-hook #'my/org-unfold-wip t)
 
 ;; ==================
 ;; === Tag rename ===
