@@ -64,6 +64,8 @@
       (add-hook 'post-self-insert-hook #'my/typography-post-insert nil t)
     (remove-hook 'post-self-insert-hook #'my/typography-post-insert t)))
 
+(map! :leader :desc "Typography" "t t" #'typography-mode)
+
 (defvar-local my/typography-journal-p nil)
 
 (defun my/org-sync-typography ()
