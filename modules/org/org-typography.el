@@ -16,10 +16,22 @@
                        "\\(?:^\\|[ \t]\\)\\(?:~[^~\n]*\\|=[^=\n]*\\)\\="
                        (line-beginning-position) t)))))))
 
+(defun my/typography-inside-guillemets-p ()
+  (save-excursion
+    (save-match-data
+      (and (re-search-backward "[«»]" (save-excursion (backward-paragraph) (point)) t)
+           (eq (char-after) ?«)))))
+
 (defun my/typography-quote ()
+  "Pair Russian quotes or step over an existing closing quote."
   (interactive)
   (cond ((not (my/typography-prose-p)) (self-insert-command 1))
-        ((eq (char-after) ?») (forward-char))
+        ((eq (char-after) ?“) (forward-char))
+        ;; After a space, open a nested quote even before the automatic ».
+        ((and (eq (char-after) ?»)
+              (not (memq (char-before) '(?\s ?\t ?\n ?\u00A0 ?\( ?\[))))
+         (forward-char))
+        ((my/typography-inside-guillemets-p) (insert "„“") (backward-char))
         (t (insert "«»") (backward-char))))
 
 (defun my/typography-post-insert ()
@@ -43,7 +55,7 @@
           (insert "— ")))))))
 
 (define-minor-mode typography-mode
-  "Use guillemets, ellipses and em dashes while typing prose."
+  "Use nested Russian quotes, ellipses and em dashes while typing prose."
   :lighter " «…»"
   :keymap (let ((map (make-sparse-keymap)))
             (define-key map "\"" #'my/typography-quote)
