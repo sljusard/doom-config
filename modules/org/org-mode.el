@@ -10,6 +10,7 @@
 (load! "org-graph-view.el")
 (load! "org-attach.el")
 (load! "org-templates.el")
+(load! "org-typography.el")
 (load! "org-autosave.el")
 (load! "org-scripts.el")
 (load! "org-ui.el")
