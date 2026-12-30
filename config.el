@@ -36,7 +36,7 @@
 ;; wasn't installed correctly. Font issues are rarely Doom issues!
 
 (add-to-list 'custom-theme-load-path (expand-file-name "themes" doom-user-dir))
-(setq doom-theme 'doom-gruvbox-material)
+(setq doom-theme 'doom-one)
 
 (setq doom-font (font-spec :family "JetBrainsMono Nerd Font"
                             :size 14
